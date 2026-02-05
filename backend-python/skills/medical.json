@@ -1,0 +1,11 @@
+{
+  "domain": "medical",
+  "keywords": [
+    "patient", "clinic", "hospital", "nurse",
+    "medical", "healthcare", "therapy"
+  ],
+  "skills": [
+    "patient care", "first aid", "vitals",
+    "icu", "ot", "emergency", "clinical"
+  ]
+}

@@ -1,0 +1,6 @@
+Flask
+sentence-transformers
+numpy
+pandas
+PyPDF2
+scikit-learn
