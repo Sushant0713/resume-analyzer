@@ -2,20 +2,43 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ScoreCard from "../components/ScoreCard";
 import HighlightedResume from "../components/HighlightedResume";
+import { saveAnalysis } from "../api/analysis";
 
 export default function ResultsPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const [results, setResults] = useState(null);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (location.state?.results) {
       setResults(location.state.results);
+      // Auto-save results
+      saveResultsToDatabase(location.state.results);
     } else {
       // Redirect to upload page if no results
       navigate("/");
     }
   }, [location, navigate]);
+
+  const saveResultsToDatabase = async (resultsData) => {
+    setSaving(true);
+    try {
+      await saveAnalysis({
+        resumeFileName: location.state?.fileName || "Resume",
+        jobDescription: location.state?.jobDescription || "",
+        score: resultsData.score,
+        domain: resultsData.domain,
+        highlights: resultsData.highlights,
+        skills: resultsData.skills,
+        resumeText: location.state?.resumeText || ""
+      });
+    } catch (error) {
+      console.error("Error saving analysis:", error);
+    } finally {
+      setSaving(false);
+    }
+  };
 
   if (!results) {
     return (

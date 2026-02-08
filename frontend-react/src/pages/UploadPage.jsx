@@ -26,7 +26,13 @@ export default function UploadPage() {
       console.log("Backend response:", data);
 
       // Navigate to results page with data
-      navigate("/results", { state: { results: data } });
+      navigate("/results", { 
+        state: { 
+          results: data,
+          fileName: resumeFile.name,
+          jobDescription: jobDesc
+        } 
+      });
     } catch (error) {
       console.error("Error submitting:", error);
       setError(error.response?.data?.error || "Error analyzing resume. Please try again.");
