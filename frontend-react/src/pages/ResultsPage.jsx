@@ -82,21 +82,7 @@ export default function ResultsPage() {
           />
         </div>
 
-        {/* Highlighted Sentences */}
-        {results.highlights && results.highlights.length > 0 && (
-          <div className="bg-white rounded-lg shadow p-6 mb-8">
-            <h2 className="text-2xl font-bold mb-4">Matching Sentences</h2>
-            <div className="space-y-3">
-              {results.highlights.map((item, idx) => (
-                <div key={idx} className="p-3 bg-yellow-50 border border-yellow-200 rounded">
-                  <p className="text-gray-800">{item.sentence}</p>
-                  <p className="text-sm text-gray-600 mt-1">Relevance: {(item.score * 100).toFixed(1)}%</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
+        
         {/* Skills */}
         {results.skills && results.skills.length > 0 && (
           <div className="bg-white rounded-lg shadow p-6">

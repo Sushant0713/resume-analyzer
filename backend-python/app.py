@@ -24,7 +24,7 @@ def home():
 # ------------------------------
 # Load SBERT Model Once
 # ------------------------------
-model = SentenceTransformer("all-MiniLM-L6-v2")
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
 
 # ------------------------------
@@ -113,8 +113,13 @@ def match_route():
     jd = data["jobDescription"]
     domain = data["domain"]
 
-    score = compute_match_score(resume, jd)
+    # STEP 1: Extract skills
     skills = extract_skills(resume, domain)
+
+    # STEP 2: Compute score (skills + similarity + experience)
+    score = compute_match_score(resume, jd, skills)
+
+    # STEP 3: highlight matches
     highlights = highlight_sentences(resume, jd)
 
     return jsonify({
